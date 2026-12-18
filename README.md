@@ -10,9 +10,11 @@ All photo processing runs in the visitor's browser (MediaPipe face landmarker + 
 ## Deploy (Cloudflare Pages)
     npx wrangler pages deploy dist --project-name snapid
 Environment variables (Pages > Settings > Variables, mark as secret):
-- STRIPE_SECRET_KEY – restricted key, Checkout Sessions: write
-- PRICE_USD, PRICE_INR – Stripe price ids (one-time, e.g. $6.99 and ₹149)
-- UNLOCK_SECRET – random 64+ chars
+- RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET – Razorpay API keys (Settings > API Keys)
+- PRICE_INR_PAISE=14900, PRICE_USD_CENTS=699 (USD needs international payments enabled)
+- STRIPE_SECRET_KEY – optional fallback, restricted key
+- PRICE_USD, PRICE_INR – Stripe price ids (only if using Stripe)
+- UNLOCK_SECRET – optional, defaults to the payment secret
 - STRIPE_TAX=1 – optional, turns on Stripe Tax
 
 ## Add a document

@@ -1,11 +1,11 @@
-import { json, stripe, sign } from "./_lib.js";
+import { json, stripe, sign, unlockSecret } from "./_lib.js";
 import { verifyCallback } from "./_razorpay.js";
 
 const SID = /^cs_(live|test)_[A-Za-z0-9]{10,200}$/;
 const TTL = 24 * 60 * 60 * 1000;
 
 export async function onRequestGet({ request, env }) {
-  if (!env.UNLOCK_SECRET) return json({ error: "not configured" }, 503);
+  if (!unlockSecret(env)) return json({ error: "not configured" }, 503);
   const params = new URL(request.url).searchParams;
   if (params.has("razorpay_payment_link_id")) {
     if (!env.RAZORPAY_KEY_SECRET) return json({ error: "not configured" }, 503);

@@ -2,7 +2,7 @@
 // Secrets come from environment variables set in the Cloudflare dashboard, never from code:
 //   STRIPE_SECRET_KEY   restricted key with Checkout Sessions read+write only
 //   PRICE_USD, PRICE_INR  Stripe Price ids
-//   UNLOCK_SECRET       long random string used to sign unlock tokens
+//   UNLOCK_SECRET       optional; defaults to the payment provider secret
 
 export const json = (data, status = 200) =>
   new Response(JSON.stringify(data), {
@@ -25,7 +25,7 @@ export async function stripe(env, method, path, form) {
 }
 
 export async function sign(env, payload) {
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.UNLOCK_SECRET),
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode("snapid-unlock:" + unlockSecret(env)),
     { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(payload));
   return btoa(String.fromCharCode(...new Uint8Array(sig))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -35,3 +35,5 @@ export const sameOrigin = (request) => {
   const o = request.headers.get("origin");
   return !o || o === new URL(request.url).origin;
 };
+
+export const unlockSecret = (env) => env.UNLOCK_SECRET || env.RAZORPAY_KEY_SECRET || env.STRIPE_SECRET_KEY || "";

@@ -4,7 +4,7 @@ import path from "path";
 import { SPECS } from "./site/assets/specs.js";
 
 const BRAND = process.env.BRAND || "SnapID";
-const ORIGIN = (process.env.ORIGIN || "https://example.com").replace(/\/$/, "");
+const ORIGIN = (process.env.ORIGIN || "https://snapid-4h8.pages.dev").replace(/\/$/, "");
 const SUPPORT = process.env.SUPPORT_EMAIL || "support@example.com";
 const OUT = "dist";
 const year = new Date().getFullYear();
