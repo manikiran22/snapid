@@ -34,7 +34,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 ${body}
 <footer><div class="wrap">
 <p>${esc(BRAND)} is an independent photo tool. We are not affiliated with any government. Requirements change: always check your official application guidance.</p>
-<p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms &amp; refunds</a> · <a href="mailto:${esc(SUPPORT)}">Support</a> · © ${year} ${esc(BRAND)}</p>
+<p><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms &amp; refunds</a> · <a href="/delivery/">Delivery</a> · <a href="/contact/">Contact</a> · © ${year} ${esc(BRAND)}</p>
 </div></footer>
 </body></html>`;
 }
@@ -142,9 +142,16 @@ write("terms", legal("Terms and refunds", `
 <h2>Refund guarantee</h2><p>If your photo is rejected by the issuing authority, or you're unhappy for any reason within 30 days, email <a href="mailto:${esc(SUPPORT)}">${esc(SUPPORT)}</a> and we'll refund you in full.</p>
 <h2>Your responsibility</h2><p>You confirm the photo is of you, or of someone who has given you permission (or your child). Acceptance is decided by the authority. Our automatic checks help but cannot guarantee acceptance.</p>`));
 
+write("contact", legal("Contact us", `
+<p>Questions, refunds or problems with a photo? Email <a href="mailto:${esc(SUPPORT)}">${esc(SUPPORT)}</a>. We reply within 24 hours, Monday to Saturday.</p>
+<p>Operated by ${esc(process.env.OPERATOR || BRAND)}${process.env.ADDRESS ? ", " + esc(process.env.ADDRESS) : ""}.</p>`));
+write("delivery", legal("Delivery policy", `
+<p>${esc(BRAND)} sells digital photo files only. Nothing is shipped. Your files are available to download on screen right after payment, and for 24 hours on the same device.</p>
+<p>If a download doesn't work, email <a href="mailto:${esc(SUPPORT)}">${esc(SUPPORT)}</a> with your payment ID and we'll fix it or refund you.</p>`));
+
 // SEO + PWA files
 fs.writeFileSync(path.join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
-const urls = ["/", ...SPECS.map((s) => `/photo/${s.slug}/`), "/privacy/", "/terms/"];
+const urls = ["/", ...SPECS.map((s) => `/photo/${s.slug}/`), "/privacy/", "/terms/", "/contact/", "/delivery/"];
 fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${ORIGIN}${u}</loc></url>`).join("")}</urlset>\n`);
 fs.writeFileSync(path.join(OUT, "manifest.webmanifest"), JSON.stringify({
   name: `${BRAND} Passport Photo`, short_name: BRAND, start_url: "/", display: "standalone", background_color: "#f7f9fc", theme_color: "#1f6feb",
